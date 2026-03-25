@@ -1,0 +1,4 @@
+station_id,station_name,borough,lines,latitude,longitude,total_outages,elevator_outages,escalator_outages,daily_ridership,ridership_date,friction_score
+1,Times Sq-42 St,M,"1,2,3,7,N,Q,R,W,S",40.7552,-73.9874,2,1,1,2684,2024-04-12,2533.10899897266
+2,Jackson Hts-Roosevelt Av,Q,"7,E,F,M,R",40.7466,-73.8913,0,0,0,30975,2024-04-12,0.0
+3,Atlantic Av-Barclays Ctr,B,"2,3,4,5,B,D,N,Q,R",40.6836,-73.9788,0,0,0,2114,2024-04-12,0.0
