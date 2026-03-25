@@ -4,7 +4,7 @@ import folium
 from streamlit_folium import st_folium
 import plotly.express as px
 import os
-from sqlalchemy import create_engine
+import psycopg2
 from dotenv import load_dotenv
 
 # Page config for Pro look
@@ -17,8 +17,9 @@ SUPABASE_DB_URL = os.getenv("SUPABASE_DB_URL")
 @st.cache_data(ttl=600)
 def load_live_data():
     try:
-        engine = create_engine(SUPABASE_DB_URL.replace("postgresql://", "postgresql+pg8000://"))
-        df = pd.read_sql("SELECT * FROM v_station_friction_daily;", engine)
+        conn = psycopg2.connect(SUPABASE_DB_URL)
+        df = pd.read_sql("SELECT * FROM v_station_friction_daily;", conn)
+        conn.close()
         return df
     except Exception as e:
         st.error(f"DB Error: {e}")
@@ -27,14 +28,15 @@ def load_live_data():
 @st.cache_data(ttl=600)
 def load_historical_ridership():
     try:
-        engine = create_engine(SUPABASE_DB_URL.replace("postgresql://", "postgresql+pg8000://"))
+        conn = psycopg2.connect(SUPABASE_DB_URL)
         query = """
         SELECT r.date, r.total_entries, s.station_name, s.borough
         FROM daily_ridership r
         JOIN stations s ON r.station_id = s.station_id
         ORDER BY r.date ASC;
         """
-        df = pd.read_sql(query, engine)
+        df = pd.read_sql(query, conn)
+        conn.close()
         return df
     except Exception as e:
         st.error(f"DB Error: {e}")
